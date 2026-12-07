@@ -613,7 +613,10 @@ input.need,.feein:has(input.need){border-color:var(--bad)!important;box-shadow:0
 .mreset{display:block;width:100%;margin:6px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;background:none;color:var(--quiet);font:inherit;font-size:13px;cursor:pointer;text-align:start}.mreset:hover{color:var(--ink);border-color:currentColor}
 
 /* ---- phone layout ---- */
-.mnu,.dockbtn{display:none}
+.mnu{display:none}
+.dockmin{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--quiet);cursor:pointer;flex:none}.dockmin:hover{background:var(--leaf);color:var(--ink)}.dockmin svg{width:18px;height:18px}
+.dockbtn{display:none;align-items:center;gap:6px;height:44px;padding:0 14px;border:0;border-radius:24px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.dockbtn svg{width:20px;height:20px;color:var(--gold)}
+.dock.min{padding:0;border-radius:24px;gap:0;inset-inline-start:auto}.dock.min>:not(.dockbtn){display:none!important}.dock.min .dockbtn{display:inline-flex}
 header.adm #nav{display:none!important}
 @media(max-width:600px){
  .bar{gap:8px}.brand{white-space:normal!important;overflow:hidden!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15!important;font-size:14px!important;min-width:0;flex:1 1 auto}html[lang=ar] .brand{font-size:16px!important}
@@ -624,10 +627,8 @@ header.adm #nav{display:none!important}
  header.navopen:not(.adm) #nav,header.navopen.adm #anav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
  header.navopen #nav a,header.navopen #anav button{text-align:start;justify-content:flex-start;padding:10px 12px;font-size:15px}
  body.out #nav{display:none}
- .dock{padding:0;border-radius:24px;bottom:12px;inset-inline-end:12px;gap:0}.dock:not(.open){inset-inline-start:auto}
- .dock:not(.open)>:not(.dockbtn){display:none}
- .dock.open{padding:8px;border-radius:12px;flex-wrap:wrap;inset-inline-start:12px;justify-content:space-between}.dock.open .dockbtn{display:none}.dock.open select{width:auto;flex:1;min-width:0}.dock.open label{flex:1;min-width:0}
- .dockbtn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border:0;border-radius:24px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.dockbtn svg{width:20px;height:20px;color:var(--gold)}
+ .dock{padding:0;border-radius:24px;bottom:12px;inset-inline-end:12px;gap:0}
+ .dock:not(.min){padding:8px;border-radius:12px;inset-inline-start:12px;gap:6px}.dock:not(.min) select{width:auto;flex:1;min-width:0}.dock:not(.min) label{flex:1;min-width:0}.dock:not(.min) label>span{display:none}
  body{padding-bottom:72px}
  .fb-at,.fb-st,.fb-py,.mdbar{position:static!important;box-shadow:none!important}
  .fb-st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;padding:10px 12px}.fb-st>*:last-child{grid-column:1/-1}
@@ -929,7 +930,7 @@ html[lang=en] .admtag,html[lang=en] #anav .cnt{padding-top:2px!important}
 
 <div class="dock" id="dock" role="region" aria-label="Settings"><button type="button" class="dockbtn" id="dockBtn" aria-expanded="false" aria-label="Language and time zone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b id="dockLab"></b></button>
 <div class="seg" id="langSeg"><button type="button" data-l="ar">عربي</button><button type="button" data-l="en">EN</button></div>
-<label for="tz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="ar" style="white-space:nowrap">التوقيت</span><span class="en" style="white-space:nowrap">Time zone</span><select id="tz"></select></label>
+<label for="tz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="ar" style="white-space:nowrap">التوقيت</span><span class="en" style="white-space:nowrap">Time zone</span><select id="tz"></select></label><button type="button" class="dockmin" id="dockMin" aria-label="Minimize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 </div>
 
 <script>
@@ -1531,8 +1532,10 @@ window.addEventListener('hashchange',aMark);aMark();
  window.addEventListener('hashchange',()=>{close();setTimeout(lab,0);});
  new MutationObserver(()=>lab()).observe(hd,{subtree:true,attributes:true,attributeFilter:['class']});setTimeout(lab,0);
  const dk=$('dock'),db=$('dockBtn');const dl=()=>{const o=$('tz').selectedOptions[0];$('dockLab').textContent=(html.lang==='ar'?'ع':'EN')+' · '+(o?(o.textContent.match(/\(([^)]+)\)/)||[,''])[1]:'');};
- db.addEventListener('click',e=>{e.stopPropagation();dk.classList.add('open');db.setAttribute('aria-expanded','true');});
- document.addEventListener('click',e=>{if(dk.classList.contains('open')&&!dk.contains(e.target)){dk.classList.remove('open');db.setAttribute('aria-expanded','false');}});
+ const setMin=m=>{dk.classList.toggle('min',m);db.setAttribute('aria-expanded',String(!m));try{localStorage.setItem('ss-dock',m?'min':'open')}catch(x){}};
+ let sv=null;try{sv=localStorage.getItem('ss-dock')}catch(x){}setMin(sv?sv==='min':matchMedia('(max-width:600px)').matches);
+ db.addEventListener('click',e=>{e.stopPropagation();setMin(false);});$('dockMin').addEventListener('click',()=>setMin(true));
+ document.addEventListener('click',e=>{if(!dk.classList.contains('min')&&!dk.contains(e.target)&&matchMedia('(max-width:600px)').matches)setMin(true);});
  $('tz').addEventListener('change',dl);new MutationObserver(dl).observe(html,{attributes:true,attributeFilter:['lang']});setTimeout(dl,0);}
 
 setLang(saved);route();
