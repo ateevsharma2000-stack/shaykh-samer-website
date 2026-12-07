@@ -652,6 +652,11 @@ html[lang=en] .admtag,html[lang=en] #anav .cnt{padding-top:2px!important}
 
 .pacts{grid-template-columns:repeat(3,7.5em)!important}.pacts .feein{height:40px;width:100%;box-sizing:border-box;min-width:0}.pacts .feein input{width:100%;min-width:0}
 @media(max-width:700px){.pacts{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+.ct.ico{display:flex;flex-direction:row;flex-wrap:nowrap;gap:6px;align-items:center}.ct.ico .ci{flex:none}
+button.ci{border:1px solid var(--line);background:var(--bg);cursor:pointer;padding:0;font:inherit;color:inherit}
+.ci.copied{outline:2px solid var(--ok);outline-offset:1px}
+.stuct{padding-top:4px}.stuct .ctf{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 </style>
 </head>
 <body>
@@ -1165,7 +1170,8 @@ const tgH=u=>(u||'').replace(/^@/,'');
 const contact=(s,full)=>{if(full){const row=(ic,cls,lab,val,href)=>`<div class="cfr"><span class="ci ${cls}" aria-hidden="true">${ic}</span><span class="cfl">${lab}</span>${val?(href?`<a class="ltr" href="${href}" target="_blank" rel="noopener">${esc(val)}</a>`:`<span class="ltr">${esc(val)}</span>`):`<span class="meta">—</span>`}</div>`;
  return `<div class="ctf">${row(IC.mail,'','<span class="ar">البريد</span><span class="en">Email</span>',s.email,'mailto:'+s.email)}${row(IC.wa,'wa','<span class="ar">واتساب</span><span class="en">WhatsApp</span>',s.wa,s.wa?'https://wa.me/'+s.wa.replace(/\D/g,''):'')}${row(IC.tg,'tg','<span class="ar">تيليجرام</span><span class="en">Telegram</span>',s.tg?'@'+tgH(s.tg):'',s.tg?'https://t.me/'+tgH(s.tg):'')}${row(IC.dc,'dc','<span class="ar">ديسكورد</span><span class="en">Discord</span>',s.dc,'')}</div>`;}
  const ic=(k,lab,v,href)=>v?(href?`<a class="ci ${k}" href="${href}" target="_blank" rel="noopener" title="${esc(lab+': '+v)}" aria-label="${esc(lab+': '+v)}">${IC[k]}</a>`:`<span class="ci ${k}" title="${esc(lab+': '+v)}" aria-label="${esc(lab+': '+v)}" role="img">${IC[k]}</span>`):`<span class="ci off" title="${esc(lab)} —" aria-hidden="true">${IC[k]}</span>`;
- return `<div class="ct"><span class="cr"><a class="ci" href="mailto:${esc(s.email)}" title="${esc(T('البريد','Email'))}" aria-label="${esc(T('البريد','Email'))}">${IC.mail}</a><span class="ltr">${esc(s.email)}</span></span><span class="cr"><a class="ci wa" href="https://wa.me/${esc((s.wa||'').replace(/\D/g,''))}" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">${IC.wa}</a><span class="ltr">${esc(s.wa||'—')}</span>${ic('tg','Telegram',s.tg?'@'+tgH(s.tg):'',s.tg?'https://t.me/'+tgH(s.tg):'')}${ic('dc','Discord',s.dc||'','')}</span></div>`;};
+ return `<div class="ct ico">${ic('mail',T('البريد','Email'),s.email,'mailto:'+s.email)}${ic('wa','WhatsApp',s.wa||'',s.wa?'https://wa.me/'+s.wa.replace(/\D/g,''):'')}${ic('tg','Telegram',s.tg?'@'+tgH(s.tg):'',s.tg?'https://t.me/'+tgH(s.tg):'')}${s.dc?`<button type="button" class="ci dc" data-copy="${esc(s.dc)}" title="${esc('Discord: '+s.dc+' · '+T('انقر للنسخ','click to copy'))}" aria-label="${esc('Discord: '+s.dc)}">${IC.dc}</button>`:ic('dc','Discord','','')}</div>`;};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{navigator.clipboard.writeText(b.dataset.copy)}catch(x){}b.classList.add('copied');setTimeout(()=>b.classList.remove('copied'),1200);});
 const ymdTz=ms=>Date.parse(new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(ms));
 let pvMode='now';const CLSLEN=60*6e4;
 const pvRef=s=>{if(pvMode==='now')return NOW;const c=co(s.co),n=sessIn(c,NOW,NOW+8*DAY)[0];if(!n)return NOW;return pvMode==='soon'?n-10*6e4:pvMode==='live'?n+5*6e4:n-3*3600e3;};
@@ -1423,7 +1429,7 @@ const drawStu=()=>{const el=$('stuPanel');const s=S.students.find(x=>x.id===stuI
  else{const f=s.enr.length?Math.max(START,Math.min(...s.enr.map(e=>e.from))):NOW,ms=[];for(let x=new Date(NOW);;){const st=Date.UTC(x.getUTCFullYear(),x.getUTCMonth(),1);ms.push(st);if(st<=Date.UTC(new Date(f).getUTCFullYear(),new Date(f).getUTCMonth(),1))break;x=new Date(st-DAY);}
   body=ms.map(st=>{const d=new Date(st);return monthCal(s,d.getUTCFullYear(),d.getUTCMonth(),stuCo);}).join('');}
  el.innerHTML=`<div><button type="button" class="btn line sm" data-back>${stuFrom==='students'?L('→ العودة إلى الطلاب','← Back to Students'):stuFrom==='payments'?L('→ العودة إلى المدفوعات','← Back to Payments'):L('→ العودة إلى الحضور','← Back to Attendance')}</button></div>
- <div class="card stuhd"><div class="top"><div><span class="tag">${L('سجل الطالب','Student record')}</span><h2>${N(s)}</h2><div class="bdg">${stBadge(s.st)}<span class="badge" style="color:var(--quiet)">${coName(s.co)}</span>${s.guest.map(g=>`<span class="badge b-guest">${L('بإذن: '+esc(co(g).ar),'Sits in: '+esc(co(g).en))}</span>`).join('')}</div></div>${contact(s)}</div>
+ <div class="card stuhd"><div class="top"><div><span class="tag">${L('سجل الطالب','Student record')}</span><h2>${N(s)}</h2><div class="bdg">${stBadge(s.st)}<span class="badge" style="color:var(--quiet)">${coName(s.co)}</span>${s.guest.map(g=>`<span class="badge b-guest">${L('بإذن: '+esc(co(g).ar),'Sits in: '+esc(co(g).en))}</span>`).join('')}</div></div></div><div class="stuct">${contact(s,1)}</div>
  ${when(co(s.co))}
  <div class="stats">${stat(tot.pct===null?'—':tot.pct+'%','نسبة الحضور','Attendance rate')}${stat(tot.p,'حاضر','Present')}${stat(cnt('a'),'غائب','Absent')}${stat(cnt('e'),'بعذر','Excused')}</div></div>
  ${timeline(s)}
