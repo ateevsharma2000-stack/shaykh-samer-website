@@ -49,7 +49,7 @@ header.adm .admtag{display:inline-block}.vico{width:18px;height:18px;margin-inli
 @media(max-width:700px){header.adm #anav{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}#anav button{font-size:14px;padding:7px 2px;gap:4px}}@media(max-width:430px){#anav button{font-size:13px}#anav .cnt{padding:0 5px;font-size:11px}}
 #anav button:hover,#anav button.on{opacity:1;background:rgba(255,255,255,.12)}#anav button.on{box-shadow:inset 0 -2px 0 var(--goldl)}
 #anav .cnt{font-size:12px;background:var(--goldl);color:#1a1405;border-radius:10px;padding:0 7px;font-weight:700;line-height:18px}
-.fb-at,.fb-st{position:sticky;top:calc(var(--hdrH,100px) + 8px);z-index:8;box-shadow:0 0 0 9px var(--bg),0 16px 18px -12px rgba(8,16,40,.55)}
+.fb-at,.fb-st{position:sticky;top:calc(var(--hdrH,100px) + 8px);z-index:8;box-shadow:0 0 0 9px var(--bg)}
 .bar{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:10px max(4vw,16px) 4px;max-width:1200px;margin:0 auto}
 .hact{display:flex;gap:8px;flex:none}
 .acct{position:relative}.car{margin-inline-start:6px;font-size:12px;opacity:.85}
@@ -276,7 +276,7 @@ table.stick{border-collapse:separate;border-spacing:0}
 .hd .wd{font-weight:700;background:var(--lapis);color:#fff;border-radius:6px;padding:2px 8px;font-size:14px;white-space:nowrap}
 .hd .dt{font-weight:700;white-space:nowrap}.hd .tm{font-weight:600;white-space:nowrap}.hd .cn{color:var(--quiet);font-size:14px}
 .empty{padding:16px;color:var(--quiet)}
-.fb-py{display:grid;align-items:end;gap:12px 16px;grid-template-columns:minmax(150px,200px) minmax(130px,170px) max-content minmax(170px,220px) minmax(200px,1fr);position:sticky;top:calc(var(--hdrH,100px) + 8px);z-index:8;box-shadow:0 0 0 9px var(--bg),0 16px 18px -12px rgba(8,16,40,.55)}
+.fb-py{display:grid;align-items:end;gap:12px 16px;grid-template-columns:minmax(150px,200px) minmax(130px,170px) max-content minmax(170px,220px) minmax(200px,1fr);position:sticky;top:calc(var(--hdrH,100px) + 8px);z-index:8;box-shadow:0 0 0 9px var(--bg)}
 .fb-py>*{min-width:0}.fb-py select{width:100%;min-width:0}
 .fb-py .combo{justify-self:end;width:100%;max-width:280px;min-width:0;margin:0;flex:none}
 @media(max-width:1100px){.fb-py{grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content}.fb-py .f-per{grid-column:1/2}.fb-py .combo{grid-column:2/4;max-width:none}}
@@ -371,7 +371,7 @@ button.sst{cursor:pointer}
 @media(max-width:700px){.wd{height:auto;overflow:visible}.wd .stx{display:inline!important}.wd .ses .scn,.wd .ses .stm{display:block}}
 .mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:16px}
 .pnote2{margin:0;max-width:34em;font-size:13px;color:var(--quiet);border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
-.mbar{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:end;margin-bottom:16px;position:sticky;top:calc(var(--hdrH,100px) + 8px);z-index:8;box-shadow:0 0 0 9px var(--bg),0 16px 18px -12px rgba(8,16,40,.55)}.mbar .combo{justify-self:stretch;width:100%;max-width:none;margin:0;flex:none}
+.mbar{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:end;margin-bottom:16px;position:sticky;top:calc(var(--hdrH,100px) + 8px);z-index:8;box-shadow:0 0 0 9px var(--bg)}.mbar .combo{justify-self:stretch;width:100%;max-width:none;margin:0;flex:none}
 .mbar .seg{height:44px}.mbar .seg button{min-height:0;height:100%;min-width:76px}
 .mlay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
 .msci{display:grid;gap:4px;position:sticky;top:calc(var(--hdrH,100px) + 8px + var(--mbH,80px) + 16px)}
@@ -436,7 +436,7 @@ body.out .gated{display:none!important}body:not(.out) .outonly{display:none!impo
 @media(max-width:700px){.days7 .dl{display:none}.days7 .ds{display:inline}.days7 .pill::before{display:none}.days7 .pill{padding:0 2px;font-size:13px}}
 @media(max-width:430px){.cogrid{grid-template-columns:minmax(0,1fr)}}
 .cardhd{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}.cardhd h3{margin:0}
-.mdbar{position:sticky;top:calc(var(--hdrH,100px) + 8px);z-index:8;box-shadow:0 0 0 9px var(--bg),0 16px 18px -12px rgba(8,16,40,.55);display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,220px) auto;align-items:end}
+.mdbar{position:sticky;top:calc(var(--hdrH,100px) + 8px);z-index:8;box-shadow:0 0 0 9px var(--bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,220px) auto;align-items:end}
 .mdbar select{width:100%;min-width:0}.mdcount{white-space:nowrap;padding-bottom:12px}
 @media(max-width:600px){.mdbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mdbar .mdq{grid-column:1/-1}.mdcount{padding-bottom:12px}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--quiet);align-items:center}.legend:empty{display:none}
@@ -571,7 +571,7 @@ small.opt{font-weight:500;color:var(--quiet)}small.req{font-weight:600;color:var
 .hfacts{justify-content:space-between;padding-block:14px;margin-top:20px}.hero .hfacts li{line-height:1.2}
 .eitheror{grid-column:1/-1;margin:0 0 -4px;font-size:13px;color:var(--quiet);display:flex;align-items:center;gap:6px}.eitheror::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold,#e0b552);flex:none}.eitheror.bad{color:var(--bad)}.eitheror.bad::before{background:var(--bad)}
 
-.medseg{position:sticky;top:calc(var(--hdrH,100px) + 8px);z-index:8;box-shadow:0 0 0 9px var(--bg),0 16px 18px -12px rgba(8,16,40,.55)}
+.medseg{position:sticky;top:calc(var(--hdrH,100px) + 8px);z-index:8;box-shadow:0 0 0 9px var(--bg)}
 .mgh{position:sticky;z-index:6;background:var(--bg);padding-top:10px;margin-top:-10px;box-shadow:0 -16px 0 0 var(--bg)}
 [data-page="media"] .mgh{top:calc(var(--hdrH,100px) + 8px + var(--medH,46px) + 6px)}
 [data-page="modules"] .mgh{top:calc(var(--hdrH,100px) + 8px + var(--mbH,80px) + 6px)}
@@ -611,13 +611,46 @@ input.need,.feein:has(input.need){border-color:var(--bad)!important;box-shadow:0
 .pyspin{width:36px;height:36px;margin:8px auto 0;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold,#e0b552);animation:pysp .8s linear infinite}@keyframes pysp{to{transform:rotate(360deg)}}
 .pyok{margin:0 auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--ok);border:2px solid var(--ok)}
 .mreset{display:block;width:100%;margin:6px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;background:none;color:var(--quiet);font:inherit;font-size:13px;cursor:pointer;text-align:start}.mreset:hover{color:var(--ink);border-color:currentColor}
+
+/* ---- phone layout ---- */
+.mnu,.dockbtn{display:none}
+header.adm #nav{display:none!important}
+@media(max-width:600px){
+ .bar{gap:8px}.brand{white-space:normal!important;overflow:hidden!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15!important;font-size:14px!important;min-width:0;flex:1 1 auto}html[lang=ar] .brand{font-size:16px!important}
+ header.adm .admtag{display:none!important}
+ .mnu{display:inline-flex;gap:6px;align-items:center;max-width:42vw}.mnu svg{width:20px;height:20px;flex:none}#mnuLab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .vsite .vtx{display:none}
+ .navrow{display:none;padding-bottom:10px}header.navopen .navrow{display:block}
+ header.navopen:not(.adm) #nav,header.navopen.adm #anav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ header.navopen #nav a,header.navopen #anav button{text-align:start;justify-content:flex-start;padding:10px 12px;font-size:15px}
+ body.out #nav{display:none}
+ .dock{padding:0;border-radius:24px;bottom:12px;inset-inline-end:12px;gap:0}.dock:not(.open){inset-inline-start:auto}
+ .dock:not(.open)>:not(.dockbtn){display:none}
+ .dock.open{padding:8px;border-radius:12px;flex-wrap:wrap;inset-inline-start:12px;justify-content:space-between}.dock.open .dockbtn{display:none}.dock.open select{width:auto;flex:1;min-width:0}.dock.open label{flex:1;min-width:0}
+ .dockbtn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border:0;border-radius:24px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.dockbtn svg{width:20px;height:20px;color:var(--gold)}
+ body{padding-bottom:72px}
+ .fb-at,.fb-st,.fb-py,.mdbar{position:static!important;box-shadow:none!important}
+ .fb-st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;padding:10px 12px}.fb-st>*:last-child{grid-column:1/-1}
+ .fb-st select,.fb-st input{min-height:40px!important;min-width:0!important;width:100%}
+ .tw:has(#stTable) .thd{display:none}
+ .tw:has(#stTable),.tw:has(#stTable) .tbox{overflow:visible;border:0!important;background:none!important;padding:0;box-shadow:none}
+ #stTable,#stTable tbody{display:block;width:100%}#stTable thead{display:none}
+ #stTable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+ #stTable td{display:block;padding:0;border:0;text-align:start!important;min-width:0!important;position:static!important;background:none!important}
+ #stTable td.cnm{grid-column:1;align-self:center;font-size:16px}#stTable td.cst{grid-column:2;grid-row:1}
+ #stTable td[data-lab]{grid-column:1/-1}
+ #stTable td[data-lab]::before{content:attr(data-lab);display:block;font-size:12px;font-weight:700;color:var(--quiet);margin-bottom:4px}
+ #stTable td select{width:100%}#stTable td .ct{margin-inline:0!important;width:auto}
+ .note{font-size:12px;padding-block:6px}
+ #stTable .stcell{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+}
 </style>
 </head>
 <body>
 <div class="note"><span class="ar">نموذج أولي للمراجعة. كل الأسماء والنصوص والأرقام المكتوبة بـ XYZ نصوص مؤقتة. </span><span class="en">Prototype for review. Every name, text and figure marked XYZ is a placeholder. </span><span class="ar">للمعاينة: بدّل بين حساب الطالب وحساب الشيخ من «حسابي».</span><span class="en">To preview, switch between a student account and the shaykh's account under My account.</span></div>
 <header id="hdr"><div class="bar">
 <a class="brand" href="#home"><span class="ar">مدرسة الشيخ سامر</span><span class="en">Madrasah Shaykh Samer</span></a><span class="admtag"><span class="ar">الإدارة</span><span class="en">Admin</span></span>
-<div class="hact"><a class="btn hdr vsite" href="#home" title="View site"><svg class="vico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="vtx"><span class="ar">عرض الموقع</span><span class="en">View site</span></span></a><a class="btn hdr sup outonly" href="#account"><span class="ar">الدخول / إنشاء حساب</span><span class="en">Log in / Sign up</span></a><a class="btn gold donate" href="#support"><span class="ar">تبرّع</span><span class="en">Donate</span></a><div class="acct"><button class="btn hdr" id="acctBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu"><span class="gated"><span class="ar">حسابي</span><span class="en">My account</span></span><span class="outonly"><span class="ar">معاينة</span><span class="en">Preview</span></span><span class="car" aria-hidden="true">▾</span></button>
+<div class="hact"><button type="button" class="btn hdr mnu" id="mnuBtn" aria-expanded="false" aria-controls="navrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="mnuLab"></span></button><a class="btn hdr vsite" href="#home" title="View site"><svg class="vico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="vtx"><span class="ar">عرض الموقع</span><span class="en">View site</span></span></a><a class="btn hdr sup outonly" href="#account"><span class="ar">الدخول / إنشاء حساب</span><span class="en">Log in / Sign up</span></a><a class="btn gold donate" href="#support"><span class="ar">تبرّع</span><span class="en">Donate</span></a><div class="acct"><button class="btn hdr" id="acctBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu"><span class="gated"><span class="ar">حسابي</span><span class="en">My account</span></span><span class="outonly"><span class="ar">معاينة</span><span class="en">Preview</span></span><span class="car" aria-hidden="true">▾</span></button>
 <div class="amenu" id="acctMenu" hidden>
 <div class="who" id="acctWho"></div>
 <div class="mlab"><span class="ar">للمعاينة فقط: تبديل الحساب</span><span class="en">Prototype only: switch account</span></div>
@@ -629,7 +662,7 @@ input.need,.feein:has(input.need){border-color:var(--bad)!important;box-shadow:0
 <button type="button" class="mreset" id="resetDemo"><span class="ar">↺ إعادة بيانات العرض</span><span class="en">↺ Reset demo data</span></button>
 <div class="mnote"><span class="ar">في الموقع الفعلي هما حسابان منفصلان: حساب الشيخ يفتح على لوحة الإدارة مباشرة، وإن أراد حضور الدروس فله حساب طالب مستقل.</span><span class="en">On the real site these are separate logins. The shaykh's account opens straight into the admin; to attend classes he would use a separate student account.</span></div>
 </div></div></div>
-</div><div class="navrow"><nav id="anav" aria-label="Admin"></nav><nav id="nav">
+</div><div class="navrow" id="navrow"><nav id="anav" aria-label="Admin"></nav><nav id="nav">
 <a href="#home"><span class="ar">الرئيسية</span><span class="en">Home</span></a>
 <a href="#enrollment" class="gated"><span class="ar">التسجيل</span><span class="en">Enrollment</span></a>
 <a href="#modules" class="gated"><span class="ar">الدروس العلمية</span><span class="en">Modules</span></a>
@@ -890,7 +923,7 @@ input.need,.feein:has(input.need){border-color:var(--bad)!important;box-shadow:0
 <span class="fct"><span class="ar">للتواصل: </span><span class="en">Contact: </span><span class="ltr">contact@xyz.example</span><span aria-hidden="true">·</span><a class="ltr" href="https://t.me/xyz" target="_blank" rel="noopener"><span class="ar">تيليجرام</span><span class="en">Telegram</span> @xyz</a><span aria-hidden="true">·</span><span class="ltr"><span class="ar">واتساب</span><span class="en">WhatsApp</span> +00 000 000 0000</span></span>
 </div></footer>
 
-<div class="dock" role="region" aria-label="Settings">
+<div class="dock" id="dock" role="region" aria-label="Settings"><button type="button" class="dockbtn" id="dockBtn" aria-expanded="false" aria-label="Language and time zone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b id="dockLab"></b></button>
 <div class="seg" id="langSeg"><button type="button" data-l="ar">عربي</button><button type="button" data-l="en">EN</button></div>
 <label for="tz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="ar" style="white-space:nowrap">التوقيت</span><span class="en" style="white-space:nowrap">Time zone</span><select id="tz"></select></label>
 </div>
@@ -1155,7 +1188,7 @@ const myAtt=s=>{const cids=[...new Set([...s.enr.map(e=>e.cid),s.co,...s.guest])
  ${mLegend(cids)}</section>`;};
 document.addEventListener('click',e=>{const m=e.target.closest('[data-mm]');if(m){myMode=m.dataset.mm;myRef=Math.min(myRef,NOW);drawDash();return;}const n=e.target.closest('[data-mn]');if(n&&!n.disabled){const v=+n.dataset.mn;myRef=v?Math.min(shift(myMode,myRef,v),NOW):NOW;drawDash();}});
 document.addEventListener('change',e=>{if(e.target.id==='myCo'){myCo=e.target.value;drawDash();}});
-const drawDash=()=>{document.body.classList.toggle('out',user===null);$('signin').style.display=user===null?'':'none';$('dash').classList.toggle('on',user!==null);if(user===null)return;
+const drawDash=()=>{document.body.classList.toggle('out',user===null&&location.hash!=='#admin');$('signin').style.display=user===null?'':'none';$('dash').classList.toggle('on',user!==null);if(user===null)return;
  if(user===-1){$('d-name').innerHTML=esc(acctInfo().name);$('d-body').innerHTML=`<div class="card ebox"><div><h3 style="margin:0">${L('لست مسجَّلًا في أي مجموعة بعد','You are not enrolled in a cohort yet')}</h3><span class="meta">${L('اختر مجموعة وقدّم طلبًا، ويتواصل معك الشيخ للاتفاق على الرسوم.','Choose a cohort and apply; the shaykh will contact you to agree on the fee.')}</span></div><a class="btn gold" href="#enrollment">${L('عرض المجموعات المتاحة','See available cohorts')}</a></div>`;return;}
  const s=S.students[user];$('d-name').innerHTML=N(s);let h='';
  if(s.st==='pending')h=`<div class="card">${stBadge('pending')}<h3>${L('طلبك قيد المراجعة','Your application is under review')}</h3><span class="meta">${L('طلبت الانضمام إلى: ','You applied to join: ')}${coName(s.co)}. ${L('سيتواصل معك الشيخ للاتفاق على الرسوم.','The shaykh will contact you to agree on the fee.')}</span>${when(co(s.co))}</div>`;
@@ -1250,11 +1283,11 @@ const drawStudents=()=>{requestAnimationFrame(()=>typeof syncHd==='function'&&sy
  $('stSt').innerHTML=fl.map(f=>`<option value="${f[0]}">${esc(T(f[1],f[2]))} (${f[0]==='all'?S.students.length:S.students.filter(s=>s.st===f[0]).length})</option>`).join('');$('stSt').value=stF;
  $('stCo').innerHTML=`<option value="all">${esc(T('كل المجموعات','All cohorts'))}</option>`+S.cohorts.map(c=>`<option value="${esc(c.id)}">${esc(T(c.ar,c.en))}</option>`).join('');$('stCo').value=S.cohorts.some(c=>c.id===stC)?stC:(stC='all');
  const rows=S.students.map((s,i)=>[s,i]).filter(([s])=>(stF==='all'||s.st===stF)&&(stC==='all'||s.co===stC||s.guest.includes(stC))&&qMatch(s,stQ));
- $('stBody').innerHTML=rows.length?rows.map(([s,i])=>`<tr><td>${nmBtn(s)}</td><td>${contact(s)}</td>
- <td><select data-f="co" data-i="${i}" aria-label="${esc(T('المجموعة الأساسية','Primary cohort'))}">${S.cohorts.map(c=>`<option value="${esc(c.id)}"${c.id===s.co?' selected':''}>${esc(T(c.ar,c.en))}</option>`).join('')}</select></td>
- <td><span class="money ltr"><span class="cur" aria-hidden="true">€</span><input type="number" min="0" step="1" data-f="fee" data-i="${i}" value="${s.fee??''}" placeholder="—" aria-label="${esc(T('الرسوم الشهرية باليورو','Monthly fee in euros'))}"></span></td>
- <td><span class="pills">${S.cohorts.filter(c=>c.id!==s.co).map(c=>`<button type="button" class="pill" data-guest="${esc(c.id)}" data-i="${i}" aria-pressed="${s.guest.includes(c.id)}">${esc(T(c.ar,c.en))}</button>`).join('')}</span></td>
- <td><div class="stcell">${stBadge(s.st)}${s.st==='pending'?`<button class="btn ok sm" data-act="accept" data-i="${i}">${L('قبول','Accept')}</button>`:s.st==='accepted'?`<button class="btn line sm" data-act="firstpay" data-i="${i}" title="${esc(T('إن دفع بطريقة أخرى','If they paid another way'))}">${L('تسجيل الدفع','Mark paid')}</button>`:s.st==='active'?`<button class="btn bad sm" data-act="suspend" data-i="${i}">${L('إيقاف','Suspend')}</button>`:`<button class="btn line sm" data-act="accept" data-i="${i}"> ${L('إعادة التفعيل','Reinstate')}</button>`}</div></td></tr>`).join(''):`<tr><td class="meta">${L('لا يوجد طلاب هنا.','No students here.')}</td><td colspan="5"></td></tr>`;};
+ const lb=(a,e)=>` data-lab="${esc(T(a,e))}"`;$('stBody').innerHTML=rows.length?rows.map(([s,i])=>`<tr><td class="cnm">${nmBtn(s)}</td><td${lb('التواصل','Contact')}>${contact(s)}</td>
+ <td${lb('المجموعة الأساسية','Primary cohort')}><select data-f="co" data-i="${i}" aria-label="${esc(T('المجموعة الأساسية','Primary cohort'))}">${S.cohorts.map(c=>`<option value="${esc(c.id)}"${c.id===s.co?' selected':''}>${esc(T(c.ar,c.en))}</option>`).join('')}</select></td>
+ <td${lb('الرسوم الشهرية','Monthly fee')}><span class="money ltr"><span class="cur" aria-hidden="true">€</span><input type="number" min="0" step="1" data-f="fee" data-i="${i}" value="${s.fee??''}" placeholder="—" aria-label="${esc(T('الرسوم الشهرية باليورو','Monthly fee in euros'))}"></span></td>
+ <td${lb('يحضر أيضًا بإذن','May also attend')}><span class="pills">${S.cohorts.filter(c=>c.id!==s.co).map(c=>`<button type="button" class="pill" data-guest="${esc(c.id)}" data-i="${i}" aria-pressed="${s.guest.includes(c.id)}">${esc(T(c.ar,c.en))}</button>`).join('')}</span></td>
+ <td class="cst"><div class="stcell">${stBadge(s.st)}${s.st==='pending'?`<button class="btn ok sm" data-act="accept" data-i="${i}">${L('قبول','Accept')}</button>`:s.st==='accepted'?`<button class="btn line sm" data-act="firstpay" data-i="${i}" title="${esc(T('إن دفع بطريقة أخرى','If they paid another way'))}">${L('تسجيل الدفع','Mark paid')}</button>`:s.st==='active'?`<button class="btn bad sm" data-act="suspend" data-i="${i}">${L('إيقاف','Suspend')}</button>`:`<button class="btn line sm" data-act="accept" data-i="${i}"> ${L('إعادة التفعيل','Reinstate')}</button>`}</div></td></tr>`).join(''):`<tr><td class="meta">${L('لا يوجد طلاب هنا.','No students here.')}</td><td colspan="5"></td></tr>`;};
 $('stSt').addEventListener('change',e=>{stF=e.target.value;drawStudents();});
 $('stCo').addEventListener('change',e=>{stC=e.target.value;drawStudents();});
 $('stBody').addEventListener('change',e=>{const t=e.target,s=S.students[+t.dataset.i];if(!s)return;
@@ -1473,7 +1506,7 @@ const setLang=l=>{html.lang=l;html.dir=l==='ar'?'rtl':'ltr';try{localStorage.set
 $('langSeg').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l);});
 let saved='ar';try{saved=localStorage.getItem('ss-lang')||'ar'}catch(e){}
 const pages=['home','about','enrollment','modules','media','register','support','links','account','admin'];
-const route=()=>{let h=location.hash.slice(1);if(h==='library')h='media';if(h==='academy')h='enrollment';const GATED=['enrollment','modules'];document.body.classList.toggle('out',user===null);{const g=$('gateNote'),gt=user===null&&GATED.includes(h);g.hidden=!gt;if(gt)g.innerHTML=h==='modules'?`<b>${L('الدروس العلمية للطلاب المسجَّلين','Modules are for enrolled students')}</b><span>${L('شروح الكتب تُدرَّس ضمن المجموعات. سجّل الدخول، أو ','Book commentaries are taught within the cohorts. Log in, or ')}<a href="#register">${L('أنشئ حسابًا','sign up')}</a>${L(' وتقدّم إلى مجموعة.',' and apply to a cohort.')}</span>`:`<b>${L('التسجيل يحتاج إلى حساب','Enrollment needs an account')}</b><span>${L('سجّل الدخول لترى مجموعاتك، أو ','Log in to see your cohorts, or ')}<a href="#register">${L('أنشئ حسابًا','sign up')}</a>${L(' لتتقدم إلى مجموعة.',' to apply to one.')}</span>`;}const p0=pages.includes(h)?(user===null&&GATED.includes(h)?'account':h):'home',enr=user!==null&&user>=0&&S.students[user]&&['active','accepted'].includes(S.students[user].st),p=p0==='home'&&enr?'account':p0;if(p==='enrollment')drawPrograms();if(p==='account')drawDash();for(const s of document.querySelectorAll('.page'))s.classList.toggle('on',s.dataset.page===p);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+(p==='register'&&user!==null?'enrollment':p0==='home'?'home':p));$('hdr').classList.toggle('adm',p==='admin');hdrH();
+const route=()=>{let h=location.hash.slice(1);if(h==='library')h='media';if(h==='academy')h='enrollment';const GATED=['enrollment','modules'];document.body.classList.toggle('out',user===null&&location.hash!=='#admin');{const g=$('gateNote'),gt=user===null&&GATED.includes(h);g.hidden=!gt;if(gt)g.innerHTML=h==='modules'?`<b>${L('الدروس العلمية للطلاب المسجَّلين','Modules are for enrolled students')}</b><span>${L('شروح الكتب تُدرَّس ضمن المجموعات. سجّل الدخول، أو ','Book commentaries are taught within the cohorts. Log in, or ')}<a href="#register">${L('أنشئ حسابًا','sign up')}</a>${L(' وتقدّم إلى مجموعة.',' and apply to a cohort.')}</span>`:`<b>${L('التسجيل يحتاج إلى حساب','Enrollment needs an account')}</b><span>${L('سجّل الدخول لترى مجموعاتك، أو ','Log in to see your cohorts, or ')}<a href="#register">${L('أنشئ حسابًا','sign up')}</a>${L(' لتتقدم إلى مجموعة.',' to apply to one.')}</span>`;}const p0=pages.includes(h)?(user===null&&GATED.includes(h)?'account':h):'home',enr=user!==null&&user>=0&&S.students[user]&&['active','accepted'].includes(S.students[user].st),p=p0==='home'&&enr?'account':p0;if(p==='enrollment')drawPrograms();if(p==='account')drawDash();for(const s of document.querySelectorAll('.page'))s.classList.toggle('on',s.dataset.page===p);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+(p==='register'&&user!==null?'enrollment':p0==='home'?'home':p));$('hdr').classList.toggle('adm',p==='admin');hdrH();
  
  window.scrollTo(0,0);};
 window.addEventListener('hashchange',route);
@@ -1486,6 +1519,18 @@ const acctOf=()=>user===null?'out':user===-1?'stuU':user===6?'stuA':'stuE';
 aM.addEventListener('click',e=>{const a=e.target.closest('[data-acct]');if(!a)return;const v=a.dataset.acct;if(v!=='admin'){user=v==='out'?null:+v;drawDash();drawPrograms();if(location.hash==='#home'){route();aMark();}}});
 const aMark=()=>{const h=location.hash.slice(1);const cur=h==='admin'?'admin':acctOf();$('acctWho').innerHTML=cur==='admin'?`<b>XYZ</b>${L('حساب الشيخ (الإدارة)','Shaykh\'s account (admin)')}`:cur==='out'?`<b>${L('غير مسجّل الدخول','Not signed in')}</b>`:cur==='stuU'?`<b>${esc(acctInfo().name)}</b>${L('طالب غير مسجَّل في مجموعة','Unenrolled student')}`:`<b>${N(S.students[user])}</b>${S.students[user].st==='pending'?L('طلب قيد المراجعة','Application pending'):S.students[user].st==='accepted'?L('مقبول · بانتظار الدفع','Accepted · awaiting payment'):L('طالب مسجَّل','Enrolled student')}`;for(const a of aM.querySelectorAll('a'))a.toggleAttribute('aria-current',false),a.dataset.v===cur&&a.setAttribute('aria-current','page');aB.classList.toggle('on',h==='account'||h==='admin'||(h==='home'&&cur==='stuE'));aSet(false);};
 window.addEventListener('hashchange',aMark);aMark();
+/* phone menu + dock */
+{const hd=$('hdr'),mb=$('mnuBtn');const lab=()=>{let t='';if(hd.classList.contains('adm')){const o=document.querySelector('#anav button.on .lg2');t=o?o.innerHTML:'';}else{const o=document.querySelector('#nav a.on');t=o?o.innerHTML:L('القائمة','Menu');}$('mnuLab').innerHTML=t||L('القائمة','Menu');};
+ const close=()=>{hd.classList.remove('navopen');mb.setAttribute('aria-expanded','false');requestAnimationFrame(()=>typeof hdrH==='function'&&hdrH());};
+ mb.addEventListener('click',()=>{const o=hd.classList.toggle('navopen');mb.setAttribute('aria-expanded',o);requestAnimationFrame(()=>typeof hdrH==='function'&&hdrH());});
+ $('navrow').addEventListener('click',e=>{if(e.target.closest('a,button'))setTimeout(()=>{close();lab();},0);});
+ window.addEventListener('hashchange',()=>{close();setTimeout(lab,0);});
+ new MutationObserver(()=>lab()).observe(hd,{subtree:true,attributes:true,attributeFilter:['class']});setTimeout(lab,0);
+ const dk=$('dock'),db=$('dockBtn');const dl=()=>{const o=$('tz').selectedOptions[0];$('dockLab').textContent=(html.lang==='ar'?'ع':'EN')+' · '+(o?(o.textContent.match(/\(([^)]+)\)/)||[,''])[1]:'');};
+ db.addEventListener('click',e=>{e.stopPropagation();dk.classList.add('open');db.setAttribute('aria-expanded','true');});
+ document.addEventListener('click',e=>{if(dk.classList.contains('open')&&!dk.contains(e.target)){dk.classList.remove('open');db.setAttribute('aria-expanded','false');}});
+ $('tz').addEventListener('change',dl);new MutationObserver(dl).observe(html,{attributes:true,attributeFilter:['lang']});setTimeout(dl,0);}
+
 setLang(saved);route();
 }
 </script>
