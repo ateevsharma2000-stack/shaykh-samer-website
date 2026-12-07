@@ -42,7 +42,7 @@ header.adm{background:#0d1a3d}
 .admtag{display:none;flex:none;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1a1405;background:var(--goldl);border-radius:6px;padding:2px 8px;margin-inline-end:auto}
 header.adm .admtag{display:inline-block}.vico{width:18px;height:18px;margin-inline-end:8px}@media(max-width:600px){.vtx{display:none}.vico{margin:0}header.adm .vsite{padding:0 10px}.admtag{font-size:11px;padding:1px 6px}}header.adm .brand{margin-inline-end:0}
 .vsite{display:none!important}header.adm .vsite{display:inline-flex!important}header.adm .donate{display:none}
-#anav{display:none}header.adm #anav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}header.adm #nav{display:none}
+#anav{display:none}header.adm #anav{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}header.adm #nav{display:none}
 #anav button{min-width:0;font:inherit;font-size:15px;color:#fff;background:transparent;border:0;padding:8px 4px;border-radius:6px;opacity:.85;cursor:pointer;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden}
 #anav button>span:first-child{overflow:hidden;text-overflow:ellipsis}
 #anav .lg2{display:none}
@@ -657,6 +657,8 @@ html[lang=en] .admtag,html[lang=en] #anav .cnt{padding-top:2px!important}
 button.ci{border:1px solid var(--line);background:var(--bg);cursor:pointer;padding:0;font:inherit;color:inherit}
 .ci.copied{outline:2px solid var(--ok);outline-offset:1px}
 .stuct{padding-top:4px}.stuct .ctf{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.mmrow .mmi{display:grid;gap:2px;min-width:0;flex:1}.mar2{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:19px;font-weight:700;line-height:1.5}.mmact{display:grid;grid-template-columns:repeat(2,7.5em);gap:8px}.mmact .btn{width:100%;height:36px;min-height:36px}.mmrow.hid .mmi{opacity:.55}
+@media(max-width:600px){.mmact{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}
 </style>
 </head>
 <body>
@@ -871,10 +873,30 @@ button.ci{border:1px solid var(--line);background:var(--bg);cursor:pointer;paddi
 <form class="inline" id="ctForm"><label for="ct-title"><span><span class="ar">العنوان</span><span class="en">Title</span></span><input id="ct-title"></label><label for="ct-from"><span><span class="ar">الجهة أو الشيخ</span><span class="en">Issued by</span></span><input id="ct-from"></label><label for="ct-year"><span><span class="ar">السنة</span><span class="en">Year</span></span><input id="ct-year" dir="ltr"></label><label for="ct-file"><span><span class="ar">صورة أو ملف</span><span class="en">Scan or file</span></span><input id="ct-file" type="file" accept="image/*,.pdf"></label><button class="btn line" type="submit"><span class="ar">إضافة</span><span class="en">Add</span></button></form></div>
 </div>
 
+<div class="panel" data-p="modules">
+<div class="card" style="gap:12px"><div class="cardhd"><h3><span class="ar">إضافة كتاب</span><span class="en">Add a module (book)</span></h3><button class="btn blue" type="submit" form="mmForm"><span class="ar">إضافة</span><span class="en">Add</span></button></div>
+<form class="inline" id="mmForm">
+<label for="mm-ar"><span><span class="ar">عنوان الكتاب</span><span class="en">Book title (Arabic)</span></span><input id="mm-ar" dir="rtl" lang="ar"></label>
+<label for="mm-en"><span><span class="ar">العنوان بالإنجليزية</span><span class="en">Title in English</span></span><input id="mm-en"></label>
+<label for="mm-au"><span><span class="ar">المؤلف</span><span class="en">Author</span></span><select id="mm-au"></select></label>
+<label for="mm-sci"><span><span class="ar">العلم</span><span class="en">Science</span></span><select id="mm-sci"></select></label>
+<label for="mm-lv"><span><span class="ar">المستوى</span><span class="en">Level</span></span><select id="mm-lv"></select></label>
+</form></div>
+<div class="card" style="gap:12px"><div class="cardhd"><h3><span class="ar">إضافة درس إلى كتاب</span><span class="en">Add a lesson to a module</span></h3><button class="btn blue" type="submit" form="mlForm"><span class="ar">نشر</span><span class="en">Publish</span></button></div>
+<form class="inline" id="mlForm">
+<label for="ml-mod"><span><span class="ar">الكتاب</span><span class="en">Module</span></span><select id="ml-mod"></select></label>
+<label for="ml-title"><span><span class="ar">عنوان الدرس</span><span class="en">Lesson title</span></span><input id="ml-title"></label>
+<label for="ml-url"><span><span class="ar">رابط المرئي أو الصوتي</span><span class="en">Video or audio link</span></span><input id="ml-url" type="url" dir="ltr" placeholder="https://"></label>
+<label for="ml-pdf"><span><span class="ar">ملف النص (اختياري)</span><span class="en">Text PDF (optional)</span></span><input id="ml-pdf" type="file" accept="application/pdf"></label>
+</form></div>
+<div class="fbar mdbar"><label class="mdq" for="mmQ"><span><span class="ar">ابحث في الكتب</span><span class="en">Search modules</span></span><span class="cbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="mmQ" type="search" autocomplete="off" data-ph-ar="الكتاب أو المؤلف…" data-ph-en="Book or author…"></span></label><label for="mmS"><span><span class="ar">العلم</span><span class="en">Science</span></span><select id="mmS"></select></label><span class="meta mdcount" id="mmCount"></span></div>
+<div class="card"><h3><span class="ar">الكتب المنشورة</span><span class="en">Modules on the site</span></h3><div class="list" id="mmList"></div></div>
+</div>
+
 <div class="panel" data-p="media">
 <div class="card" style="gap:12px"><div class="cardhd"><h3><span class="ar">إضافة محتوى</span><span class="en">Add content</span></h3><button class="btn blue" type="submit" form="mdForm"><span class="ar">نشر</span><span class="en">Publish</span></button></div>
 <form class="inline" id="mdForm">
-<label for="md-type"><span><span class="ar">النوع</span><span class="en">Type</span></span><select id="md-type"><option value="yt" data-ar="فيديو يوتيوب" data-en="YouTube video"></option><option value="ig" data-ar="ريل إنستغرام" data-en="Instagram reel"></option><option value="x" data-ar="منشور على X" data-en="X post"></option><option value="rec" data-ar="تلاوة (ملف صوتي)" data-en="Recitation (audio)"></option><option value="aud" data-ar="مقطع صوتي" data-en="Audio clip"></option><option value="book" data-ar="كتاب مترجم" data-en="Translated book"></option><option value="sharh" data-ar="درس شرح" data-en="Commentary lesson"></option></select></label>
+<label for="md-type"><span><span class="ar">النوع</span><span class="en">Type</span></span><select id="md-type"><option value="yt" data-ar="فيديو يوتيوب" data-en="YouTube video"></option><option value="ig" data-ar="ريل إنستغرام" data-en="Instagram reel"></option><option value="x" data-ar="منشور على X" data-en="X post"></option><option value="rec" data-ar="تلاوة (ملف صوتي)" data-en="Recitation (audio)"></option><option value="aud" data-ar="مقطع صوتي" data-en="Audio clip"></option></select></label>
 <label for="md-title"><span><span class="ar">العنوان</span><span class="en">Title</span></span><input id="md-title"></label>
 <label for="md-url"><span><span class="ar">الرابط</span><span class="en">Link</span></span><input id="md-url" type="url" dir="ltr" placeholder="https://"></label>
 </form></div>
@@ -1124,14 +1146,14 @@ const schName=k=>{const x=SCH[k];return L(esc(x[0]),esc(x[1]));};
 const schD=k=>{const x=SCH[k];return x[2]?L(`ت ${x[2]}هـ`,`d. ${x[2]} AH`):L('معاصر','contemporary');};
 const sciN=k=>{const x=SCI.find(z=>z[0]===k);return L(x[1],x[2]);};
 const lvN=v=>{const x=LV.find(z=>z[0]===v);return L(x[1],x[2]);};
-const modMatch=m=>(modSci==='all'||m.sci===modSci)&&(modLv==='all'||m.lv===+modLv)&&(!modQ||[m.ar,m.tr,m.en,...SCH[m.au]].join(' ').toLowerCase().includes(modQ));
+const modMatch=m=>!m.hid&&(modSci==='all'||m.sci===modSci)&&(modLv==='all'||m.lv===+modLv)&&(!modQ||[m.ar,m.tr,m.en,...SCH[m.au]].join(' ').toLowerCase().includes(modQ));
 const modCard=m=>`<button type="button" class="card mcard" data-mod="${m.id}"><span class="mtags"><span class="lvt lv${m.lv}">${lvN(m.lv)}</span></span>
  <span class="mar" lang="ar" dir="rtl">${esc(m.ar)}</span><span class="men"><i>${esc(m.tr)}</i>${html.lang==='ar'?'':` · ${esc(m.en)}`}</span>
  <span class="mau">${schName(m.au)}<span class="meta">${schD(m.au)}</span></span>
- <span class="mft"><span class="meta">${L('الدروس: XYZ','Lessons: XYZ')}</span><span class="fic">${L('مرئي · صوتي · نص PDF','Video · Audio · Text PDF')}</span></span></button>`;
+ <span class="mft"><span class="meta">${m.les&&m.les.length?L(`الدروس: ${m.les.length}`,`Lessons: ${m.les.length}`):L('الدروس: XYZ','Lessons: XYZ')}</span><span class="fic">${L('مرئي · صوتي · نص PDF','Video · Audio · Text PDF')}</span></span></button>`;
 const drawLib=()=>{
  $('modLv').innerHTML=LV.map(v=>`<button type="button" data-lv="${v[0]}" class="${String(v[0])===String(modLv)?'on':''}">${L(v[1],v[2])}</button>`).join('');
- const base=MODS.filter(m=>(modLv==='all'||m.lv===+modLv)&&(!modQ||[m.ar,m.tr,m.en,...SCH[m.au]].join(' ').toLowerCase().includes(modQ)));
+ const base=MODS.filter(m=>!m.hid&&(modLv==='all'||m.lv===+modLv)&&(!modQ||[m.ar,m.tr,m.en,...SCH[m.au]].join(' ').toLowerCase().includes(modQ)));
  $('modSci').innerHTML=`<button type="button" data-sci="all" class="${modSci==='all'?'on':''}"><span>${L('كل العلوم','All sciences')}</span><b>${base.length}</b></button>`+SCI.map(z=>`<button type="button" data-sci="${z[0]}" class="${modSci===z[0]?'on':''}"><span>${L(z[1],z[2])}<small>${L('',z[3])}</small></span><b>${base.filter(m=>m.sci===z[0]).length}</b></button>`).join('');
  const list=MODS.filter(modMatch),groups=SCI.filter(z=>list.some(m=>m.sci===z[0]));
  $('modList').innerHTML=list.length?groups.map(z=>`<section class="mgrp"><h2 class="mgh"><span>${L(z[1],z[2])}</span><span class="meta">${L('',z[3])}</span></h2><div class="mgrid2">${list.filter(m=>m.sci===z[0]).sort((a,b)=>a.lv-b.lv).map(modCard).join('')}</div></section>`).join(''):`<p class="meta">${L('لا توجد وحدات تطابق البحث.','No modules match.')}</p>`;
@@ -1143,7 +1165,7 @@ const drawLib=()=>{
  const secs=MK.slice(1).filter(k=>kind==='all'||kind===k[0]);
  $('lib').innerHTML=secs.map(k=>{const items=other.filter(m=>mkind[m.type]===k[0]);return items.length?`<section class="mgrp"><h2 class="mgh"><span>${L(k[1],k[2])}</span><span class="meta">${items.length}</span></h2><div class="medgrid">${items.map(mcard).join('')}</div></section>`:'';}).join('')||`<p class="meta">${L('لا يوجد محتوى بعد.','Nothing here yet.')}</p>`;
  const mv=$('modView'),mm=$('modMain'),m=MODS.find(x=>x.id===modId);mm.hidden=!!m;mv.hidden=!m;
- if(m){const same=MODS.filter(x=>x.sci===m.sci&&x.id!==m.id);
+ if(m){const same=MODS.filter(x=>!x.hid&&x.sci===m.sci&&x.id!==m.id);
   mv.innerHTML=`<div style="margin-bottom:12px"><button type="button" class="btn line sm" data-modback>${L('→ كل الوحدات','← All modules')}</button></div>
   <div class="mdet"><div class="card mdhd"><span class="mtags"><span class="tag">${sciN(m.sci)}</span><span class="lvt lv${m.lv}">${lvN(m.lv)}</span></span><span class="mar big" lang="ar" dir="rtl">${esc(m.ar)}</span><span class="men"><i>${esc(m.tr)}</i>${html.lang==='ar'?'':` · ${esc(m.en)}`}</span>
    <span class="mau">${L('تأليف: ','By ')}${schName(m.au)} <span class="meta">(${schD(m.au)})</span></span>
@@ -1254,7 +1276,7 @@ $('resetDemo').addEventListener('click',()=>{location.hash='#home';location.relo
 document.addEventListener('click',e=>{const p=e.target.closest('[data-prog],[data-apply]');if(!p||user===null||p.closest('#applyDlg'))return;e.preventDefault();openApply(p.dataset.prog||'');},true);
 
 
-const tabs=[['overview','نظرة عامة','Overview'],['profile','السيرة والتزكيات','Profile and tazkiyāt','السيرة','Profile'],['media','المرئيات والمنشورات','Videos and posts','المحتوى','Media'],['socials','حسابات التواصل','Social accounts','التواصل','Socials'],['students','الطلاب','Students'],['cohorts','المجموعات','Cohorts'],['attendance','الحضور','Attendance'],['payments','المدفوعات','Payments']];
+const tabs=[['overview','نظرة عامة','Overview'],['profile','السيرة والتزكيات','Profile and tazkiyāt','السيرة','Profile'],['modules','الدروس العلمية','Modules (books and lessons)','الدروس','Modules'],['media','المرئيات والمنشورات','Videos and posts','الوسائط','Media'],['socials','حسابات التواصل','Social accounts','التواصل','Socials'],['students','الطلاب','Students'],['cohorts','المجموعات','Cohorts'],['attendance','الحضور','Attendance'],['payments','المدفوعات','Payments']];
 const drawSide=()=>{const pend=S.students.filter(s=>s.st==='pending').length;$('anav').innerHTML=tabs.map(t=>`<button type="button" data-t="${t[0]}" class="${t[0]===tab?'on':''}"${t[0]===tab?' aria-current="page"':''} title="${esc(T(t[1],t[2]))}"><span><span class="lg2">${L(t[1],t[2])}</span><span class="sh">${L(t[3]||t[1],t[4]||t[2])}</span></span>${t[0]==='students'&&pend?`<span class="cnt">${pend}</span>`:''}</button>`).join('');const vis=stuId&&S.students.some(x=>x.id===stuId)?'student':tab;for(const p of document.querySelectorAll('.panel'))p.classList.toggle('on',p.dataset.p===vis);if(typeof fbH==='function')fbH();requestAnimationFrame(()=>typeof syncHd==='function'&&syncHd());const ob=$('anav').querySelector('.on');const sd=document.querySelector('.navrow');if(ob&&sd.scrollWidth>sd.clientWidth){r=ob.getBoundingClientRect(),q=sd.getBoundingClientRect();if(r.left<q.left||r.right>q.right)sd.scrollLeft+=r.left<q.left?r.left-q.left-16:r.right-q.right+16;}};
 $('anav').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;stuId=null;drawSide();window.scrollTo({top:0});}});
 const syncHd=()=>{for(const [hid,tid] of [['stHd','stTable'],['atHd','atTable'],['pyHd','pyTable']]){const hd=$(hid),t=$(tid);if(!hd||!t||!t.tHead)continue;const ct=hd.querySelector('table');
@@ -1281,6 +1303,25 @@ const drawMedia=()=>{const types=[...new Set(S.media.map(m=>m.type))];if(mdT!=='
  const rows=S.media.map((m,i)=>[m,i]).filter(([m])=>(mdT==='all'||m.type===mdT)&&(!mdQ||(m.title+' '+m.url+' '+mlabel[m.type].join(' ')).toLowerCase().includes(mdQ)));
  $('mdCount').textContent=T(`${rows.length} من ${S.media.length}`,`${rows.length} of ${S.media.length}`);
  $('mdList').innerHTML=rows.length?rows.map(([m,i])=>`<div class="li"><span><span class="tag">${L(...mlabel[m.type])}</span> <b>${esc(m.title)}</b><br><span class="meta ltr" style="overflow-wrap:anywhere">${esc(m.url)}</span></span><button class="btn bad sm" data-del="mdList" data-i="${i}">${L('حذف','Remove')}</button></div>`).join(''):`<span class="meta">${L('لا توجد نتائج.','No matches.')}</span>`;};
+
+/* admin: modules */
+let mmQ='',mmS='all';
+const drawModsAdm=()=>{const opt=(v,t,sel)=>`<option value="${esc(String(v))}"${sel?' selected':''}>${esc(t)}</option>`;
+ const keepV=id=>$(id).value;
+ {const v=keepV('mm-au');$('mm-au').innerHTML=Object.keys(SCH).map(k=>opt(k,T(SCH[k][0],SCH[k][1]),k===v)).join('')+opt('__other',T('غير ذلك (XYZ)','Other (XYZ)'),v==='__other');}
+ {const v=keepV('mm-sci');$('mm-sci').innerHTML=SCI.map(z=>opt(z[0],T(z[1],z[2]),z[0]===v)).join('');}
+ {const v=keepV('mm-lv');$('mm-lv').innerHTML=LV.filter(z=>z[0]!=='all').map(z=>opt(z[0],T(z[1],z[2]),String(z[0])===v)).join('');}
+ {const v=keepV('ml-mod');$('ml-mod').innerHTML=MODS.map(m=>opt(m.id,m.ar+(html.lang==='ar'?'':' · '+m.en),m.id===v)).join('');}
+ $('mmS').innerHTML=opt('all',T('كل العلوم','All sciences'),mmS==='all')+SCI.map(z=>opt(z[0],T(z[1],z[2]),z[0]===mmS)).join('');
+ const rows=MODS.filter(m=>(mmS==='all'||m.sci===mmS)&&(!mmQ||[m.ar,m.tr,m.en,...SCH[m.au]].join(' ').toLowerCase().includes(mmQ)));
+ $('mmCount').textContent=T(`${rows.length} من ${MODS.length}`,`${rows.length} of ${MODS.length}`);
+ $('mmList').innerHTML=rows.length?rows.map(m=>`<div class="li mmrow${m.hid?' hid':''}"><span class="mmi"><span class="tag">${sciN(m.sci)} · ${lvN(m.lv)}</span><b class="mar2" lang="ar" dir="rtl">${esc(m.ar)}</b><span class="meta">${schName(m.au)} · ${m.les&&m.les.length?L(`الدروس: ${m.les.length}`,`Lessons: ${m.les.length}`):L('الدروس: XYZ','Lessons: XYZ')}${m.hid?' · '+L('مخفي عن الطلاب','Hidden from students'):''}</span></span><span class="mmact"><button type="button" class="btn line sm" data-mladd="${m.id}">${L('إضافة درس','Add lesson')}</button><button type="button" class="btn ${m.hid?'blue':'line'} sm" data-mmhide="${m.id}">${m.hid?L('إظهار','Show'):L('إخفاء','Hide')}</button></span></div>`).join(''):`<span class="meta">${L('لا توجد نتائج.','No matches.')}</span>`;};
+$('mmQ').addEventListener('input',e=>{mmQ=e.target.value.trim().toLowerCase();drawModsAdm();});
+$('mmS').addEventListener('change',e=>{mmS=e.target.value;drawModsAdm();});
+$('mmForm').addEventListener('submit',e=>{e.preventDefault();const ar=$('mm-ar').value.trim();if(!ar){$('mm-ar').focus();return;}const en=$('mm-en').value.trim()||ar;let au=$('mm-au').value;if(au==='__other'){au='x'+Date.now();SCH[au]=['XYZ','XYZ',0];}
+ MODS.push({id:'m'+Date.now(),sci:$('mm-sci').value,lv:+$('mm-lv').value,ar,tr:en,en,au,les:[]});$('mm-ar').value='';$('mm-en').value='';drawAll();});
+$('mlForm').addEventListener('submit',e=>{e.preventDefault();const m=MODS.find(x=>x.id===$('ml-mod').value),t=$('ml-title').value.trim();if(!m||!t){$('ml-title').focus();return;}(m.les=m.les||[]).push({t,url:$('ml-url').value.trim(),pdf:fname('ml-pdf')});e.target.reset();$('ml-mod').value=m.id;drawAll();});
+document.addEventListener('click',e=>{const h=e.target.closest('[data-mmhide]');if(h){const m=MODS.find(x=>x.id===h.dataset.mmhide);m.hid=!m.hid;drawAll();return;}const a=e.target.closest('[data-mladd]');if(a){$('ml-mod').value=a.dataset.mladd;$('mlForm').scrollIntoView({block:'center',behavior:'smooth'});$('ml-title').focus({preventScroll:true});}});
 $('mdQ').addEventListener('input',e=>{mdQ=e.target.value.trim().toLowerCase();drawMedia();});
 $('mdT').addEventListener('change',e=>{mdT=e.target.value;drawMedia();});
 const flash=id=>{$(id).classList.add('on');setTimeout(()=>$(id).classList.remove('on'),2500);};
@@ -1507,7 +1548,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  const p=e.target.closest('[data-prog]');if(p)pendingProg=p.dataset.prog;
  const f=e.target.closest('[data-filter]');if(f){kind=f.dataset.filter;drawLib();}});
 
-const drawAll=()=>{requestAnimationFrame(()=>typeof syncHd==='function'&&syncHd());ensureIds();setOpts();drawTz();drawCohortCards();drawPrograms();drawAbout();drawLib();drawLinks();drawAmts();drawDash();drawSide();drawOverview();drawProfile();drawStudents();drawCohorts();drawAtt();drawStu();drawPay();
+const drawAll=()=>{requestAnimationFrame(()=>typeof syncHd==='function'&&syncHd());ensureIds();setOpts();drawTz();drawCohortCards();drawPrograms();drawAbout();drawLib();drawLinks();drawAmts();drawDash();drawSide();drawOverview();drawProfile();drawStudents();drawCohorts();drawAtt();drawStu();drawPay();typeof drawModsAdm==='function'&&drawModsAdm();
  for(const b of document.querySelectorAll('#langSeg button'))b.classList.toggle('on',b.dataset.l===html.lang);};
 
 /* bidi: isolate Latin runs inside Arabic text so word order and spacing stay right */
@@ -1534,7 +1575,7 @@ aM.addEventListener('click',e=>{const a=e.target.closest('[data-acct]');if(!a)re
 const aMark=()=>{const h=location.hash.slice(1);const cur=h==='admin'?'admin':acctOf();$('acctWho').innerHTML=cur==='admin'?`<b>XYZ</b>${L('حساب الشيخ (الإدارة)','Shaykh\'s account (admin)')}`:cur==='out'?`<b>${L('غير مسجّل الدخول','Not signed in')}</b>`:cur==='stuU'?`<b>${esc(acctInfo().name)}</b>${L('طالب غير مسجَّل في مجموعة','Unenrolled student')}`:`<b>${N(S.students[user])}</b>${S.students[user].st==='pending'?L('طلب قيد المراجعة','Application pending'):S.students[user].st==='accepted'?L('مقبول · بانتظار الدفع','Accepted · awaiting payment'):L('طالب مسجَّل','Enrolled student')}`;for(const a of aM.querySelectorAll('a'))a.toggleAttribute('aria-current',false),a.dataset.v===cur&&a.setAttribute('aria-current','page');aB.classList.toggle('on',h==='account'||h==='admin'||(h==='home'&&cur==='stuE'));aSet(false);};
 window.addEventListener('hashchange',aMark);aMark();
 /* phone menu + dock */
-{const hd=$('hdr'),mb=$('mnuBtn');const lab=()=>{let t='';if(hd.classList.contains('adm')){const o=document.querySelector('#anav button.on .lg2');t=o?o.innerHTML:'';}else{const o=document.querySelector('#nav a.on');t=o?o.innerHTML:L('القائمة','Menu');}$('mnuLab').innerHTML=t||L('القائمة','Menu');};
+{const hd=$('hdr'),mb=$('mnuBtn');const lab=()=>{let t='';if(hd.classList.contains('adm')){const o=document.querySelector('#anav button.on .sh');t=o?o.innerHTML:'';}else{const o=document.querySelector('#nav a.on');t=o?o.innerHTML:L('القائمة','Menu');}$('mnuLab').innerHTML=t||L('القائمة','Menu');};
  const close=()=>{hd.classList.remove('navopen');mb.setAttribute('aria-expanded','false');requestAnimationFrame(()=>typeof hdrH==='function'&&hdrH());};
  mb.addEventListener('click',()=>{const o=hd.classList.toggle('navopen');mb.setAttribute('aria-expanded',o);requestAnimationFrame(()=>typeof hdrH==='function'&&hdrH());});
  $('navrow').addEventListener('click',e=>{if(e.target.closest('a,button'))setTimeout(()=>{close();lab();},0);});
