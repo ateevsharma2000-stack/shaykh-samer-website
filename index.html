@@ -311,15 +311,15 @@ button.ym{cursor:pointer}button.ym:hover{border-color:currentColor}
 @media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr)}.pacts{grid-template-columns:repeat(2,minmax(0,1fr))}.pnote.empty{display:none}}
 .myat{display:grid;gap:16px;margin-top:16px}
 .myat .hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 16px}
-.myat .ctl{display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px}
+.myat .ctl{display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px;flex:1 1 100%}.myat .ctl>.fgrp:nth-child(2){flex:1 1 20em}.myat .ctl>label.fgrp{flex:1 1 12em}.myat .ctl>label.fgrp select{width:100%}
 .myat .ctl .seg{height:44px}.myat .ctl .seg button{min-height:0;height:100%;min-width:76px}
 .myat .ctl select{min-width:170px}
-.mynav{display:grid;grid-template-columns:44px minmax(13em,auto) 44px;align-items:center;gap:6px;height:44px}
+.mynav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;height:44px}
 .mynav button{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .mynav button svg{width:18px;height:18px}[dir=rtl] .mynav button svg{transform:scaleX(-1)}.mynav button:disabled{opacity:.3;cursor:default}
 .mynav b{text-align:center;white-space:nowrap;font-size:15px;color:var(--ink)}
 .mytoday{height:44px}
-.mystats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.mystats{display:flex;flex-wrap:wrap;gap:14px}.mystats>*{flex:1 1 0;min-width:0}
 .wkc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .wd{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;display:grid;align-content:start;gap:8px;min-height:150px;min-width:0}
 .wd.td{border:2px solid var(--goldl)}.wd.fu{background:var(--leaf)}
@@ -330,9 +330,9 @@ button.ym{cursor:pointer}button.ym:hover{border-color:currentColor}
 .wd .none{font-size:12px;color:var(--quiet)}
 .cell.ro{cursor:default;display:inline-grid;place-items:center}
 .cell.ro.sm2{width:26px;height:24px;font-size:12px}
-@media(max-width:900px){.mystats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.wkc{grid-template-columns:minmax(0,1fr)}.wd{min-height:0;grid-template-columns:5.5em minmax(0,1fr);align-items:start}.wd .wdh{flex-direction:column;align-items:flex-start;gap:0}.wd.empty{display:none}
- .mystats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}.mystats .stat b{font-size:24px}.mystats .stat .meta{font-size:12px}.myat .ctl{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.myat .ctl .seg{width:100%}.myat .ctl .seg button{flex:1;min-width:0}.myat .ctl>.fgrp:nth-child(2),.myat .ctl>label{grid-column:1/-1}.myat .mytoday{grid-column:2;grid-row:1}.mynav{grid-template-columns:44px minmax(0,1fr) 44px}.myat .ctl select{width:100%;min-width:0}}
+@media(max-width:900px){.mystats>*{flex:1 1 calc(33.33% - 14px)}}
+@media(max-width:700px){.wkc{grid-template-columns:minmax(0,1fr)}.wd{min-height:0;grid-template-columns:2.6em minmax(0,1fr);align-items:start;padding:8px;gap:8px}.wd .wdh{flex-direction:column;align-items:flex-start;gap:0}.wd.empty{display:none}
+ .mystats{gap:12px 10px}.mystats>*{flex:1 1 calc(33.33% - 10px)}.mystats .stat b{font-size:24px}.mystats .stat .meta{font-size:12px}.myat .ctl{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.myat .ctl .seg{width:100%}.myat .ctl .seg button{flex:1;min-width:0}.myat .ctl>.fgrp:nth-child(2),.myat .ctl>label{grid-column:1/-1}.myat .mytoday{grid-column:2;grid-row:1}.mynav{grid-template-columns:44px minmax(0,1fr) 44px}.myat .ctl select{width:100%;min-width:0}}
 .crow{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.crow:last-child{border-bottom:0;padding-bottom:0}.card .tag+.crow{padding-top:4px}
 .crh{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}.crh b{font-size:18px}
 .ctag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;font-size:13px;font-weight:700;white-space:nowrap;color:var(--quiet);border:1px solid var(--line)}
@@ -1150,7 +1150,7 @@ const myAtt=s=>{const cids=[...new Set([...s.enr.map(e=>e.cid),s.co,...s.guest])
  <div class="fgrp"><span>${L('الفترة','Period')}</span><div class="mynav"><button type="button" data-mn="-1" aria-label="${esc(T('السابق','Previous'))}"${atStart?' disabled':''}>${PREV}</button><b>${esc(plabel(myMode,a,b))}</b><button type="button" data-mn="1" aria-label="${esc(T('التالي','Next'))}"${atEnd?' disabled':''}>${NEXT}</button></div></div>
  <button type="button" class="btn line sm mytoday" data-mn="0"${atEnd?' disabled':''}>${myMode==='week'?L('هذا الأسبوع','This week'):L('هذا الشهر','This month')}</button>
  ${cids.length>1?`<label class="fgrp" for="myCo"><span>${L('المجموعة','Cohort')}</span><select id="myCo"><option value="all">${esc(T('كل المجموعات','All cohorts'))}</option>${cids.map(c=>`<option value="${esc(c)}"${c===myCo?' selected':''}>${esc(T(coById(c).ar,coById(c).en))}</option>`).join('')}</select></label>`:''}</div></div>
- <div class="mystats">${stat(r.pct===null?'—':`<span class="ltr">${r.pct}%</span>`,'النسبة في هذه الفترة','Rate this period')}${stat(`<span class="ltr">${r.p}/${r.held}</span>`,'حاضر من الدروس المنعقدة','Present of classes held')}${stat(c('a'),'غائب','Absent')}${stat(c('e'),'بعذر','Excused')}${stat(up,'دروس قادمة','Upcoming')}</div>
+ <div class="mystats">${stat(r.pct===null?'—':`<span class="ltr">${r.pct}%</span>`,'النسبة في هذه الفترة','Rate this period')}${stat(`<span class="ltr">${r.p}/${r.held}</span>`,'حاضر','Present')}${stat(c('a'),'غائب','Absent')}${stat(c('e'),'بعذر','Excused')}${stat(up,'دروس قادمة','Upcoming')}</div>
  <div class="hist">${body}</div>
  ${mLegend(cids)}</section>`;};
 document.addEventListener('click',e=>{const m=e.target.closest('[data-mm]');if(m){myMode=m.dataset.mm;myRef=Math.min(myRef,NOW);drawDash();return;}const n=e.target.closest('[data-mn]');if(n&&!n.disabled){const v=+n.dataset.mn;myRef=v?Math.min(shift(myMode,myRef,v),NOW):NOW;drawDash();}});
